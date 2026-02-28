@@ -1,0 +1,2715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="See a problem, report it right. EcoAlert automatically routes environmental issues to the correct authorities for swift resolution.">
+  <meta name="theme-color" content="#1a4a2e">
+  <title>EcoAlert - Report Environmental Issues</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    /* =========================================
+       CSS VARIABLES / THEME
+       ========================================= */
+    :root {
+      --background: #f4f1eb;
+      --foreground: #1a1a1a;
+      --card: #ffffff;
+      --card-foreground: #1a1a1a;
+      --primary: #1a4a2e;
+      --primary-foreground: #f4f1eb;
+      --secondary: #edeae3;
+      --secondary-foreground: #1a1a1a;
+      --muted: #edeae3;
+      --muted-foreground: #7a7568;
+      --border: #d8d4cb;
+      
+      --eco-green: #1a4a2e;
+      --eco-green-mid: #2d7a4f;
+      --eco-green-light: #e8f5ee;
+      --eco-orange: #e85a1a;
+      --eco-yellow: #f5c842;
+      --eco-cream: #f4f1eb;
+      --eco-surface: #edeae3;
+      
+      --font-sans: 'Syne', sans-serif;
+      --font-serif: 'DM Serif Display', Georgia, serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+    
+    /* =========================================
+       RESET & BASE
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    ::selection {
+      background: var(--eco-green-light);
+      color: var(--eco-green);
+    }
+    
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--background);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--eco-green-mid);
+    }
+    
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+    
+    input, textarea {
+      font-family: var(--font-mono);
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      padding: 12px 16px;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    input:focus, textarea:focus {
+      border-color: var(--eco-green);
+    }
+    
+    textarea {
+      resize: none;
+    }
+    
+    /* =========================================
+       UTILITIES
+       ========================================= */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    .container-sm {
+      max-width: 768px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .eyebrow-line {
+      height: 1px;
+      width: 32px;
+    }
+    
+    .eyebrow-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+    }
+    
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 400;
+    }
+    
+    .section-title em {
+      font-style: italic;
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.3); opacity: 0; }
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      opacity: 0;
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease forwards;
+      opacity: 0;
+    }
+    
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.6s; }
+    .delay-5 { animation-delay: 0.75s; }
+    
+    /* =========================================
+       NAVIGATION
+       ========================================= */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      transition: background 0.5s, box-shadow 0.5s;
+    }
+    
+    .nav.scrolled {
+      background: rgba(26, 74, 46, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    
+    .logo:hover {
+      transform: scale(1.02);
+    }
+    
+    .logo-icon {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      background: var(--eco-yellow);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .logo-icon i {
+      width: 16px;
+      height: 16px;
+      color: var(--eco-green);
+    }
+    
+    .logo-pulse {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--eco-yellow);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    .logo-text {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-foreground);
+    }
+    
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+    }
+    
+    .nav-tab {
+      position: relative;
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(244, 241, 235, 0.5);
+      transition: color 0.2s;
+    }
+    
+    .nav-tab:hover {
+      color: rgba(244, 241, 235, 0.8);
+    }
+    
+    .nav-tab.active {
+      color: var(--primary-foreground);
+    }
+    
+    .nav-tab.active::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(244, 241, 235, 0.1);
+      border: 1px solid rgba(244, 241, 235, 0.2);
+      border-radius: 6px;
+    }
+    
+    /* =========================================
+       HERO SECTION
+       ========================================= */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+    
+    .hero-bg img {
+      width: 100%;
+      height: 115%;
+      object-fit: cover;
+    }
+    
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--eco-green);
+      opacity: 0.45;
+      will-change: opacity;
+    }
+    
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.1;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 900px;
+      will-change: transform, opacity;
+    }
+    
+    .hero .eyebrow-line {
+      background: var(--eco-yellow);
+    }
+    
+    .hero .eyebrow-text {
+      color: var(--eco-yellow);
+    }
+    
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(40px, 8vw, 96px);
+      line-height: 1.05;
+      color: var(--primary-foreground);
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+    
+    .hero-title em {
+      color: var(--eco-orange);
+      font-style: italic;
+    }
+    
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: rgba(244, 241, 235, 0.7);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+    
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    
+    @media (min-width: 640px) {
+      .hero-cta {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+    
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      background: var(--eco-orange);
+      color: var(--primary-foreground);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+    
+    .btn-primary:hover {
+      background: rgba(232, 90, 26, 0.9);
+      transform: scale(1.03);
+    }
+    
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    
+    .btn-primary i {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s;
+    }
+    
+    .btn-primary:hover i {
+      transform: translateY(2px);
+    }
+    
+    .link-secondary {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: rgba(244, 241, 235, 0.6);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(244, 241, 235, 0.2);
+      transition: color 0.2s;
+    }
+    
+    .link-secondary:hover {
+      color: rgba(244, 241, 235, 0.9);
+    }
+    
+    .hero-stats {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 32px;
+    }
+    
+    @media (min-width: 640px) {
+      .hero-stats {
+        gap: 48px;
+      }
+    }
+    
+    .hero-stat {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(244, 241, 235, 0.8);
+    }
+    
+    .hero-stat i {
+      width: 16px;
+      height: 16px;
+      color: var(--eco-yellow);
+    }
+    
+    .hero-stat-value {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--primary-foreground);
+    }
+    
+    .hero-stat-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(244, 241, 235, 0.5);
+    }
+    
+    .scroll-indicator {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    
+    .scroll-indicator-inner {
+      width: 20px;
+      height: 32px;
+      border: 1px solid rgba(244, 241, 235, 0.3);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+    
+    .scroll-indicator-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--eco-yellow);
+      border-radius: 50%;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    
+    /* =========================================
+       HOW IT WORKS
+       ========================================= */
+    .how-it-works {
+      background: var(--eco-green);
+      padding: 112px 0 144px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .how-it-works-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px);
+      background-size: 40px 40px;
+      will-change: transform;
+    }
+    
+    .how-it-works .eyebrow-line {
+      background: rgba(245, 200, 66, 0.5);
+    }
+    
+    .how-it-works .eyebrow-text {
+      color: var(--eco-yellow);
+    }
+    
+    .how-it-works .section-title {
+      color: var(--primary-foreground);
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    
+    .how-it-works .section-title em {
+      color: var(--eco-orange);
+    }
+    
+    .steps-grid {
+      display: grid;
+      gap: 24px;
+    }
+    
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .step-card {
+      position: relative;
+      padding: 32px;
+      border: 1px solid rgba(244, 241, 235, 0.1);
+      background: rgba(244, 241, 235, 0.05);
+      backdrop-filter: blur(4px);
+      transition: background 0.3s, transform 0.3s;
+    }
+    
+    .step-card:hover {
+      background: rgba(244, 241, 235, 0.1);
+      transform: translateY(-4px);
+    }
+    
+    .step-number {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      color: rgba(244, 241, 235, 0.1);
+      margin-bottom: 24px;
+      transition: color 0.3s;
+    }
+    
+    .step-card:hover .step-number {
+      color: rgba(232, 90, 26, 0.3);
+    }
+    
+    .step-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(232, 90, 26, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    
+    .step-icon i {
+      width: 20px;
+      height: 20px;
+      color: var(--eco-orange);
+    }
+    
+    .step-title {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-foreground);
+      margin-bottom: 12px;
+    }
+    
+    .step-desc {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.7;
+      color: rgba(244, 241, 235, 0.5);
+    }
+    
+    /* =========================================
+       REPORT FORM SECTION
+       ========================================= */
+    .report-section {
+      background: var(--background);
+      padding: 96px 0 128px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .report-section .eyebrow-line {
+      background: rgba(232, 90, 26, 0.4);
+    }
+    
+    .report-section .eyebrow-text {
+      color: var(--eco-orange);
+    }
+    
+    .report-section .section-title {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    
+    .report-section .section-title em {
+      color: var(--eco-orange);
+    }
+    
+    .report-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 32px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    @media (min-width: 768px) {
+      .report-card {
+        padding: 40px;
+      }
+    }
+    
+    .form-section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    
+    .form-section-num {
+      width: 28px;
+      height: 28px;
+      background: var(--eco-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-foreground);
+    }
+    
+    .form-section-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--eco-green);
+    }
+    
+    /* Issue Selector */
+    .issue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    
+    @media (min-width: 640px) {
+      .issue-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .issue-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      transition: all 0.2s;
+    }
+    
+    .issue-btn:hover {
+      border-color: var(--eco-green-mid);
+      background: rgba(232, 245, 238, 0.5);
+      transform: translateY(-2px);
+    }
+    
+    .issue-btn.selected {
+      border-color: var(--eco-green);
+      background: var(--eco-green-light);
+      box-shadow: 0 0 0 1px var(--eco-green);
+    }
+    
+    .issue-btn-indicator {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 20px;
+      height: 20px;
+      background: var(--eco-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.2s;
+    }
+    
+    .issue-btn.selected .issue-btn-indicator {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .issue-btn-indicator-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--eco-yellow);
+      border-radius: 50%;
+    }
+    
+    .issue-btn-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--secondary);
+      transition: all 0.2s;
+    }
+    
+    .issue-btn:hover .issue-btn-icon {
+      background: rgba(45, 122, 79, 0.2);
+    }
+    
+    .issue-btn.selected .issue-btn-icon {
+      background: var(--eco-green);
+    }
+    
+    .issue-btn-icon i {
+      width: 20px;
+      height: 20px;
+      color: var(--muted-foreground);
+      transition: color 0.2s;
+    }
+    
+    .issue-btn:hover .issue-btn-icon i {
+      color: var(--eco-green);
+    }
+    
+    .issue-btn.selected .issue-btn-icon i {
+      color: var(--primary-foreground);
+    }
+    
+    .issue-btn-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted-foreground);
+      transition: color 0.2s;
+    }
+    
+    .issue-btn.selected .issue-btn-label {
+      color: var(--eco-green);
+    }
+    
+    /* Routing Preview */
+    .routing-preview {
+      display: none;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid rgba(45, 122, 79, 0.3);
+      background: var(--eco-green-light);
+      margin-bottom: 32px;
+      animation: fadeIn 0.4s ease;
+    }
+    
+    .routing-preview.visible {
+      display: flex;
+    }
+    
+    .routing-preview i {
+      width: 20px;
+      height: 20px;
+      color: var(--eco-green-mid);
+      flex-shrink: 0;
+    }
+    
+    .routing-preview-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--eco-green-mid);
+    }
+    
+    .routing-preview-authority {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--eco-green);
+    }
+    
+    .routing-preview-time {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted-foreground);
+      margin-top: 4px;
+    }
+    
+    /* Severity Picker */
+    .severity-grid {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    
+    .severity-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted-foreground);
+      transition: all 0.2s;
+    }
+    
+    .severity-btn:hover {
+      transform: translateY(-1px);
+    }
+    
+    .severity-btn.selected-low {
+      background: #e8f5ee;
+      border-color: #2d7a4f;
+      color: #2d7a4f;
+    }
+    
+    .severity-btn.selected-medium {
+      background: #fff8e1;
+      border-color: #f5a623;
+      color: #b8730a;
+    }
+    
+    .severity-btn.selected-high {
+      background: #fdecea;
+      border-color: #c0392b;
+      color: #c0392b;
+    }
+    
+    .severity-dot {
+      width: 10px;
+      height: 10px;
+      border: 2px solid;
+      border-radius: 50%;
+    }
+    
+    .severity-btn[data-severity="low"] .severity-dot {
+      border-color: #2d7a4f;
+    }
+    
+    .severity-btn[data-severity="medium"] .severity-dot {
+      border-color: #f5a623;
+    }
+    
+    .severity-btn[data-severity="high"] .severity-dot {
+      border-color: #c0392b;
+    }
+    
+    .severity-btn.selected-low .severity-dot,
+    .severity-btn.selected-medium .severity-dot,
+    .severity-btn.selected-high .severity-dot {
+      background: currentColor;
+    }
+    
+    /* Form Fields */
+    .form-field {
+      margin-bottom: 20px;
+    }
+    
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--muted-foreground);
+      margin-bottom: 8px;
+    }
+    
+    .location-input-group {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .location-input-group input {
+      flex: 1;
+    }
+    
+    .detect-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      background: var(--eco-green);
+      color: var(--primary-foreground);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: background 0.2s;
+    }
+    
+    .detect-btn:hover {
+      background: var(--eco-green-mid);
+    }
+    
+    .detect-btn i {
+      width: 14px;
+      height: 14px;
+    }
+    
+    .detect-btn.loading i {
+      animation: spin 1s linear infinite;
+    }
+    
+    textarea.description-input {
+      width: 100%;
+      min-height: 100px;
+      line-height: 1.6;
+    }
+    
+    /* Photo Upload */
+    .photo-upload-btn {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 32px;
+      border: 2px dashed var(--border);
+      background: var(--background);
+      transition: all 0.2s;
+      margin-bottom: 16px;
+    }
+    
+    .photo-upload-btn:hover {
+      border-color: var(--eco-green-mid);
+      background: rgba(232, 245, 238, 0.3);
+    }
+    
+    .photo-upload-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    
+    .photo-upload-btn:hover .photo-upload-icon {
+      background: rgba(45, 122, 79, 0.2);
+    }
+    
+    .photo-upload-icon i {
+      width: 20px;
+      height: 20px;
+      color: var(--muted-foreground);
+      transition: color 0.2s;
+    }
+    
+    .photo-upload-btn:hover .photo-upload-icon i {
+      color: var(--eco-green);
+    }
+    
+    .photo-upload-text {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--eco-green);
+    }
+    
+    .photo-upload-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted-foreground);
+    }
+    
+    .photo-thumbs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    
+    .photo-thumb {
+      width: 64px;
+      height: 64px;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .photo-thumb i {
+      width: 20px;
+      height: 20px;
+      color: var(--muted-foreground);
+    }
+    
+    .photo-add-btn {
+      width: 64px;
+      height: 64px;
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s;
+    }
+    
+    .photo-add-btn:hover {
+      border-color: var(--eco-green-mid);
+    }
+    
+    .photo-add-btn i {
+      width: 16px;
+      height: 16px;
+      color: var(--muted-foreground);
+    }
+    
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      margin-top: 24px;
+      background: var(--eco-green);
+      color: var(--primary-foreground);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      transition: all 0.2s;
+    }
+    
+    .submit-btn:hover:not(:disabled) {
+      background: rgba(26, 74, 46, 0.9);
+      transform: scale(1.01);
+    }
+    
+    .submit-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .submit-btn i {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s;
+    }
+    
+    .submit-btn:hover:not(:disabled) i {
+      transform: translateX(2px);
+    }
+    
+    .submit-btn.loading i {
+      animation: spin 1s linear infinite;
+    }
+    
+    /* Success State */
+    .success-card {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    .success-card.visible {
+      display: block;
+      animation: fadeIn 0.6s ease;
+    }
+    
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--eco-green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    
+    .success-icon i {
+      width: 32px;
+      height: 32px;
+      color: var(--eco-green);
+    }
+    
+    .success-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      color: var(--eco-green);
+      margin-bottom: 8px;
+    }
+    
+    .success-ref {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--muted-foreground);
+      margin-bottom: 24px;
+    }
+    
+    .success-ref strong {
+      color: var(--eco-green);
+    }
+    
+    .success-desc {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--muted-foreground);
+      margin-bottom: 32px;
+    }
+    
+    .success-desc strong {
+      color: var(--eco-green);
+    }
+    
+    .success-timeline {
+      max-width: 360px;
+      margin: 0 auto;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+    
+    .timeline-step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    
+    .timeline-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    
+    .timeline-dot.done {
+      background: var(--eco-green);
+    }
+    
+    .timeline-dot.pending {
+      border: 2px solid rgba(122, 117, 104, 0.3);
+      background: transparent;
+    }
+    
+    .timeline-title {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    
+    .timeline-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted-foreground);
+    }
+    
+    .reset-btn {
+      margin-top: 24px;
+      padding: 12px 32px;
+      border: 1px solid var(--eco-green);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--eco-green);
+      transition: all 0.2s;
+    }
+    
+    .reset-btn:hover {
+      background: var(--eco-green);
+      color: var(--primary-foreground);
+    }
+    
+    /* =========================================
+       IMPACT SECTION
+       ========================================= */
+    .impact-section {
+      position: relative;
+      height: 60vh;
+      min-height: 400px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .impact-bg {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+    
+    .impact-bg img {
+      width: 100%;
+      height: 130%;
+      object-fit: cover;
+    }
+    
+    .impact-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--eco-green);
+      opacity: 0.6;
+      will-change: opacity;
+    }
+    
+    .impact-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 640px;
+      will-change: transform;
+    }
+    
+    .impact-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      color: var(--eco-yellow);
+      margin-bottom: 16px;
+    }
+    
+    .impact-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.2;
+      color: var(--primary-foreground);
+      margin-bottom: 24px;
+    }
+    
+    .impact-title em {
+      color: var(--eco-orange);
+      font-style: italic;
+    }
+    
+    .impact-desc {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.8;
+      color: rgba(244, 241, 235, 0.6);
+    }
+    
+    /* =========================================
+       COMMUNITY FEED
+       ========================================= */
+    .feed-section {
+      background: rgba(237, 234, 227, 0.5);
+      padding: 96px 0 128px;
+    }
+    
+    .feed-section .eyebrow {
+      justify-content: flex-start;
+    }
+    
+    .feed-section .eyebrow-line {
+      background: rgba(26, 74, 46, 0.3);
+    }
+    
+    .feed-section .eyebrow-text {
+      color: var(--eco-green-mid);
+    }
+    
+    .feed-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 64px;
+    }
+    
+    @media (min-width: 640px) {
+      .feed-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+    }
+    
+    .feed-section .section-title em {
+      color: var(--eco-green-mid);
+    }
+    
+    .feed-location {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    
+    .feed-grid {
+      display: grid;
+      gap: 32px;
+    }
+    
+    @media (min-width: 1024px) {
+      .feed-grid {
+        grid-template-columns: 1fr 2fr;
+      }
+    }
+    
+    /* Stats & Legend */
+    .feed-sidebar {
+      will-change: transform;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    
+    @media (min-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .stat-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      text-align: center;
+    }
+    
+    @media (min-width: 1024px) {
+      .stat-card {
+        text-align: left;
+      }
+    }
+    
+    .stat-card.accent {
+      border-color: var(--eco-green);
+      background: var(--eco-green-light);
+    }
+    
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      color: var(--foreground);
+    }
+    
+    .stat-card.accent .stat-value {
+      color: var(--eco-green);
+    }
+    
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted-foreground);
+      margin-top: 4px;
+    }
+    
+    .legend-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    
+    .legend-title {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--muted-foreground);
+      margin-bottom: 16px;
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    
+    .legend-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted-foreground);
+    }
+    
+    /* Feed Items */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .feed-item {
+      display: flex;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .feed-item:hover {
+      border-color: rgba(45, 122, 79, 0.3);
+      transform: translateX(4px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    
+    .feed-item-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .feed-item-icon i {
+      width: 20px;
+      height: 20px;
+    }
+    
+    .feed-item-content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .feed-item-title {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--foreground);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+    
+    .feed-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--muted-foreground);
+      margin-bottom: 8px;
+    }
+    
+    .feed-item-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    .feed-item-meta i {
+      width: 10px;
+      height: 10px;
+    }
+    
+    .feed-item-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    .feed-item-status.new {
+      background: #fff8e1;
+      color: #b8730a;
+    }
+    
+    .feed-item-status.routed {
+      background: #e8f0fe;
+      color: #3367d6;
+    }
+    
+    .feed-item-status.reviewing {
+      background: #fdecea;
+      color: #c0392b;
+    }
+    
+    .feed-item-status.resolved {
+      background: var(--eco-green-light);
+      color: var(--eco-green-mid);
+    }
+    
+    /* =========================================
+       MY REPORTS VIEW
+       ========================================= */
+    .my-reports-section {
+      display: none;
+      min-height: 100vh;
+      background: var(--background);
+      padding: 112px 0 96px;
+    }
+    
+    .my-reports-section.visible {
+      display: block;
+    }
+    
+    .my-reports-section .eyebrow {
+      justify-content: flex-start;
+    }
+    
+    .my-reports-section .eyebrow-line {
+      background: rgba(232, 90, 26, 0.4);
+    }
+    
+    .my-reports-section .eyebrow-text {
+      color: var(--eco-orange);
+    }
+    
+    .my-reports-section .section-title em {
+      color: var(--eco-green-mid);
+    }
+    
+    .my-reports-subtitle {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--muted-foreground);
+      max-width: 480px;
+      margin-top: 16px;
+    }
+    
+    .my-reports-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 64px;
+    }
+    
+    .my-report-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    
+    .my-report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    
+    .my-report-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .my-report-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--eco-green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .my-report-icon i {
+      width: 20px;
+      height: 20px;
+      color: var(--eco-green);
+    }
+    
+    .my-report-title {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    
+    .my-report-loc {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted-foreground);
+    }
+    
+    .my-report-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted-foreground);
+    }
+    
+    .my-report-ref {
+      letter-spacing: 2px;
+      color: var(--eco-green);
+    }
+    
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      text-align: center;
+      margin-top: 64px;
+    }
+    
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    
+    .empty-icon i {
+      width: 24px;
+      height: 24px;
+      color: var(--muted-foreground);
+    }
+    
+    .empty-title {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    
+    .empty-desc {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted-foreground);
+      margin-top: 4px;
+    }
+    
+    /* =========================================
+       FOOTER
+       ========================================= */
+    .footer {
+      background: var(--eco-green);
+      border-top: 1px solid var(--border);
+      padding: 64px 0;
+    }
+    
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+    
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+    
+    .footer-links {
+      display: flex;
+      gap: 32px;
+    }
+    
+    .footer-link {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(244, 241, 235, 0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .footer-link:hover {
+      color: var(--primary-foreground);
+    }
+    
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(244, 241, 235, 0.1);
+    }
+    
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+    
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(244, 241, 235, 0.3);
+    }
+    
+    /* =========================================
+       TOAST NOTIFICATION
+       ========================================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 16px 24px;
+      background: var(--eco-green);
+      color: var(--primary-foreground);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1px;
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .toast.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    
+    .toast-title {
+      font-weight: 500;
+    }
+    
+    .toast-desc {
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+    
+    /* Hide report view initially */
+    .report-view {
+      display: block;
+    }
+    
+    .report-view.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <div class="logo-pulse"></div>
+          <i data-lucide="leaf"></i>
+        </div>
+        <span class="logo-text">EcoAlert</span>
+      </a>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-view="report">Report Issue</button>
+        <button class="nav-tab" data-view="track">My Reports</button>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Report View -->
+  <div class="report-view" id="reportView">
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" id="heroBg">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&q=80" alt="Aerial view of a forest and river">
+      </div>
+      <div class="hero-overlay" id="heroOverlay"></div>
+      <div class="hero-grid"></div>
+      
+      <div class="hero-content" id="heroContent">
+        <div class="eyebrow animate-fade-in-up">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">Environmental Issue Reporter</span>
+          <div class="eyebrow-line"></div>
+        </div>
+        
+        <h1 class="hero-title animate-fade-in-up delay-1">
+          See a problem.<br>
+          <em>Report it right.</em>
+        </h1>
+        
+        <p class="hero-subtitle animate-fade-in-up delay-2">
+          We automatically identify the right authority for your issue and
+          send it directly to them — no guesswork, no dead ends.
+        </p>
+        
+        <div class="hero-cta animate-fade-in-up delay-3">
+          <a href="#report" class="btn-primary">
+            File a Report
+            <i data-lucide="arrow-down"></i>
+          </a>
+          <a href="#how-it-works" class="link-secondary">How it works</a>
+        </div>
+      </div>
+      
+      <div class="hero-stats">
+        <div class="hero-stat animate-fade-in delay-4">
+          <i data-lucide="shield"></i>
+          <div>
+            <div class="hero-stat-value">2,847</div>
+            <div class="hero-stat-label">Reports Filed</div>
+          </div>
+        </div>
+        <div class="hero-stat animate-fade-in delay-5">
+          <i data-lucide="zap"></i>
+          <div>
+            <div class="hero-stat-value">94%</div>
+            <div class="hero-stat-label">Resolved</div>
+          </div>
+        </div>
+        <div class="hero-stat animate-fade-in" style="animation-delay: 0.9s;">
+          <i data-lucide="globe"></i>
+          <div>
+            <div class="hero-stat-value">12</div>
+            <div class="hero-stat-label">Agencies Connected</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="scroll-indicator">
+        <div class="scroll-indicator-inner">
+          <div class="scroll-indicator-dot"></div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="how-it-works-bg" id="howItWorksBg"></div>
+      <div class="container">
+        <div class="eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">How It Works</span>
+          <div class="eyebrow-line"></div>
+        </div>
+        <h2 class="section-title">Four steps to <em>real impact</em></h2>
+        
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon">
+              <i data-lucide="camera"></i>
+            </div>
+            <h3 class="step-title">Report the Issue</h3>
+            <p class="step-desc">Select the issue type, describe what you see, and attach photos for faster resolution.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon">
+              <i data-lucide="route"></i>
+            </div>
+            <h3 class="step-title">Smart Routing</h3>
+            <p class="step-desc">Our system identifies the correct authority automatically and sends your report instantly.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon">
+              <i data-lucide="bell"></i>
+            </div>
+            <h3 class="step-title">Track Progress</h3>
+            <p class="step-desc">Receive real-time status updates as the authority investigates and resolves the issue.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">04</div>
+            <div class="step-icon">
+              <i data-lucide="check-circle"></i>
+            </div>
+            <h3 class="step-title">Issue Resolved</h3>
+            <p class="step-desc">Get notified when the environmental issue is fully resolved and the area is restored.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Report Form -->
+    <section class="report-section" id="report">
+      <div class="container-sm">
+        <div class="eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">File a Report</span>
+          <div class="eyebrow-line"></div>
+        </div>
+        <h2 class="section-title">Report an <em>environmental issue</em></h2>
+        
+        <!-- Form -->
+        <div class="report-card" id="reportForm">
+          <!-- Section 1: Issue Type -->
+          <div class="form-section-header">
+            <span class="form-section-num">1</span>
+            <span class="form-section-label">What's the issue?</span>
+          </div>
+          
+          <div class="issue-grid" id="issueGrid">
+            <!-- Populated by JS -->
+          </div>
+          
+          <div class="routing-preview" id="routingPreview">
+            <i data-lucide="arrow-right"></i>
+            <div>
+              <div class="routing-preview-label">Will be routed to</div>
+              <div class="routing-preview-authority" id="routingAuthority"></div>
+              <div class="routing-preview-time" id="routingTime"></div>
+            </div>
+          </div>
+          
+          <!-- Section 2: Severity -->
+          <div class="form-section-header">
+            <span class="form-section-num">2</span>
+            <span class="form-section-label">How severe is it?</span>
+          </div>
+          
+          <div class="severity-grid">
+            <button class="severity-btn selected-low" data-severity="low">
+              <span class="severity-dot"></span>
+              Low
+            </button>
+            <button class="severity-btn" data-severity="medium">
+              <span class="severity-dot"></span>
+              Medium
+            </button>
+            <button class="severity-btn" data-severity="high">
+              <span class="severity-dot"></span>
+              High / Urgent
+            </button>
+          </div>
+          
+          <!-- Section 3: Description -->
+          <div class="form-section-header">
+            <span class="form-section-num">3</span>
+            <span class="form-section-label">Describe what you see</span>
+          </div>
+          
+          <div class="form-field">
+            <label class="form-label">Location</label>
+            <div class="location-input-group">
+              <input type="text" id="locationInput" placeholder="e.g. Corner of Oak St & River Rd, Dallas TX">
+              <button class="detect-btn" id="detectBtn">
+                <i data-lucide="map-pin"></i>
+                <span class="detect-text">Detect</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="form-field">
+            <label class="form-label">Description</label>
+            <textarea class="description-input" id="descriptionInput" placeholder="Describe what you're seeing. The more detail, the faster authorities can act..."></textarea>
+          </div>
+          
+          <!-- Section 4: Photos -->
+          <div class="form-section-header">
+            <span class="form-section-num">4</span>
+            <span class="form-section-label">Add photos (optional but powerful)</span>
+          </div>
+          
+          <button class="photo-upload-btn" id="photoUploadBtn">
+            <div class="photo-upload-icon">
+              <i data-lucide="upload"></i>
+            </div>
+            <div>
+              <div class="photo-upload-text">Tap to attach photos</div>
+              <div class="photo-upload-hint">Evidence speeds up resolution significantly</div>
+            </div>
+          </button>
+          
+          <div class="photo-thumbs" id="photoThumbs"></div>
+          
+          <button class="submit-btn" id="submitBtn" disabled>
+            <i data-lucide="send"></i>
+            <span>Submit & Route to Authority</span>
+          </button>
+        </div>
+        
+        <!-- Success State -->
+        <div class="success-card" id="successCard">
+          <div class="success-icon">
+            <i data-lucide="check-circle-2"></i>
+          </div>
+          <h3 class="success-title">Report Filed</h3>
+          <p class="success-ref">Reference: <strong id="successRef"></strong></p>
+          <p class="success-desc">
+            Your report has been routed to <strong id="successAuthority"></strong>.
+            You'll receive a status update within 48 hours.
+          </p>
+          
+          <div class="success-timeline">
+            <div class="timeline-step">
+              <div class="timeline-dot done"></div>
+              <div>
+                <div class="timeline-title">Report Submitted</div>
+                <div class="timeline-sub">Just now</div>
+              </div>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-dot done"></div>
+              <div>
+                <div class="timeline-title">Routed to Authority</div>
+                <div class="timeline-sub">Automatic - completed in seconds</div>
+              </div>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-dot pending"></div>
+              <div>
+                <div class="timeline-title">Authority Acknowledgement</div>
+                <div class="timeline-sub">Expected within 48 hours</div>
+              </div>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-dot pending"></div>
+              <div>
+                <div class="timeline-title">On-site Investigation</div>
+                <div class="timeline-sub">Expected within 5-10 days</div>
+              </div>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-dot pending"></div>
+              <div>
+                <div class="timeline-title">Issue Resolved</div>
+                <div class="timeline-sub">You'll be notified when closed</div>
+              </div>
+            </div>
+          </div>
+          
+          <button class="reset-btn" id="resetBtn">+ File Another Report</button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Impact Section -->
+    <section class="impact-section" id="impactSection">
+      <div class="impact-bg" id="impactBg">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1920&q=80" alt="Aerial view of coastal wetlands">
+      </div>
+      <div class="impact-overlay" id="impactOverlay"></div>
+      <div class="impact-content" id="impactContent">
+        <div class="impact-eyebrow">Make a Difference</div>
+        <h2 class="impact-title">
+          Every report creates<br>
+          <em>measurable change</em>
+        </h2>
+        <p class="impact-desc">
+          When communities report together, authorities listen. Join thousands of
+          citizens using EcoAlert to protect their local environment.
+        </p>
+      </div>
+    </section>
+    
+    <!-- Community Feed -->
+    <section class="feed-section" id="feedSection">
+      <div class="container">
+        <div class="feed-header">
+          <div>
+            <div class="eyebrow">
+              <div class="eyebrow-line"></div>
+              <span class="eyebrow-text">Community Feed</span>
+            </div>
+            <h2 class="section-title">Live reports from <em>your area</em></h2>
+          </div>
+          <span class="feed-location">Dallas, TX</span>
+        </div>
+        
+        <div class="feed-grid">
+          <!-- Stats Sidebar -->
+          <div class="feed-sidebar" id="feedSidebar">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-value" id="statTotal">24</div>
+                <div class="stat-label">Reports This Week</div>
+              </div>
+              <div class="stat-card accent">
+                <div class="stat-value" id="statResolved">18</div>
+                <div class="stat-label">Resolved</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="statPending">6</div>
+                <div class="stat-label">Pending</div>
+              </div>
+            </div>
+            
+            <div class="legend-card">
+              <div class="legend-title">Authority Routing Guide</div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #2d7a4f;"></div>
+                <span class="legend-label">Sanitation / Waste -> City Sanitation Dept</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #1565c0;"></div>
+                <span class="legend-label">Water Issues -> Water Quality Board</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #6a1b9a;"></div>
+                <span class="legend-label">Air / Industrial -> EPA Regional Office</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #e65100;"></div>
+                <span class="legend-label">Wildlife / Forest -> Conservation Dept</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #b71c1c;"></div>
+                <span class="legend-label">Urgent / Hazardous -> Emergency Response</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Feed List -->
+          <div class="feed-list" id="feedList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  <!-- My Reports View -->
+  <section class="my-reports-section" id="myReportsSection">
+    <div class="container-sm">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">My Reports</span>
+      </div>
+      <h1 class="section-title">Track your <em>impact.</em></h1>
+      <p class="my-reports-subtitle">
+        Every report you file is tracked here. You'll see when authorities acknowledge, investigate, and resolve each issue.
+      </p>
+      
+      <div class="my-reports-list" id="myReportsList">
+        <!-- Populated by JS or empty state -->
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <i data-lucide="leaf"></i>
+          </div>
+          <span class="logo-text">EcoAlert</span>
+        </a>
+        <div class="footer-links">
+          <a href="#" class="footer-link">About</a>
+          <a href="#how-it-works" class="footer-link">How It Works</a>
+          <a href="#feedSection" class="footer-link">Community</a>
+          <a href="#" class="footer-link">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">2026 EcoAlert. Protecting the environment, one report at a time.</span>
+        <span class="footer-copy">Built for a better planet.</span>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <div class="toast-title" id="toastTitle"></div>
+    <div class="toast-desc" id="toastDesc"></div>
+  </div>
+
+  <script>
+    // =========================================
+    // DATA
+    // =========================================
+    const ISSUE_OPTIONS = [
+      { id: "illegal-dumping", label: "Illegal Dumping", icon: "trash-2", authority: "City Sanitation Department", responseTime: "1-3 business days", color: "#2d7a4f" },
+      { id: "deforestation", label: "Deforestation", icon: "tree-pine", authority: "Forestry Commission", responseTime: "3-5 business days", color: "#e65100" },
+      { id: "drainage", label: "Drainage Issue", icon: "droplets", authority: "Drainage & Flood Authority", responseTime: "2-4 business days", color: "#1565c0" },
+      { id: "air-pollution", label: "Air Pollution", icon: "wind", authority: "EPA Regional Office", responseTime: "2-5 business days", color: "#6a1b9a" },
+      { id: "water-pollution", label: "Water Pollution", icon: "factory", authority: "Water Quality Board", responseTime: "1-3 business days", color: "#1565c0" },
+      { id: "wildlife", label: "Wildlife Harm", icon: "bug", authority: "Wildlife Conservation Dept", responseTime: "2-4 business days", color: "#e65100" },
+      { id: "noise", label: "Industrial Noise", icon: "volume-2", authority: "Council Environmental Health", responseTime: "3-5 business days", color: "#6a1b9a" },
+      { id: "soil", label: "Soil Contamination", icon: "mountain", authority: "Soil & Land Remediation Unit", responseTime: "5-10 business days", color: "#b71c1c" },
+      { id: "other", label: "Other", icon: "search", authority: "Environmental Ombudsman", responseTime: "5-7 business days", color: "#7a7568" },
+    ];
+
+    const INITIAL_FEED = [
+      { icon: "trash-2", title: "Illegal dumping near Elm Creek", loc: "Elm Creek Rd", status: "resolved", time: "2h ago", color: "#2d7a4f" },
+      { icon: "droplets", title: "Blocked storm drain flooding road", loc: "Main St & 5th Ave", status: "routed", time: "4h ago", color: "#1565c0" },
+      { icon: "tree-pine", title: "Unauthorized tree removal, city park", loc: "Reverchon Park", status: "reviewing", time: "6h ago", color: "#e65100" },
+      { icon: "wind", title: "Black smoke from factory -- ongoing", loc: "Industrial Blvd", status: "reviewing", time: "8h ago", color: "#6a1b9a" },
+      { icon: "factory", title: "Chemical smell near White Rock Lake", loc: "White Rock Lake Dr", status: "resolved", time: "1d ago", color: "#1565c0" },
+      { icon: "trash-2", title: "Mattress dump on highway shoulder", loc: "I-35 near Loop 12", status: "resolved", time: "1d ago", color: "#2d7a4f" },
+      { icon: "bug", title: "Injured bird of prey near powerlines", loc: "Kessler Park", status: "new", time: "2d ago", color: "#e65100" },
+    ];
+
+    // =========================================
+    // STATE
+    // =========================================
+    let state = {
+      activeView: 'report',
+      selectedIssue: null,
+      selectedOption: null,
+      severity: 'low',
+      location: '',
+      description: '',
+      photos: 0,
+      isSubmitted: false,
+      myReports: [],
+      feed: [...INITIAL_FEED],
+    };
+
+    // =========================================
+    // DOM ELEMENTS
+    // =========================================
+    const nav = document.getElementById('nav');
+    const reportView = document.getElementById('reportView');
+    const myReportsSection = document.getElementById('myReportsSection');
+    const heroBg = document.getElementById('heroBg');
+    const heroOverlay = document.getElementById('heroOverlay');
+    const heroContent = document.getElementById('heroContent');
+    const howItWorksBg = document.getElementById('howItWorksBg');
+    const impactBg = document.getElementById('impactBg');
+    const impactOverlay = document.getElementById('impactOverlay');
+    const impactContent = document.getElementById('impactContent');
+    const feedSidebar = document.getElementById('feedSidebar');
+    const issueGrid = document.getElementById('issueGrid');
+    const routingPreview = document.getElementById('routingPreview');
+    const routingAuthority = document.getElementById('routingAuthority');
+    const routingTime = document.getElementById('routingTime');
+    const locationInput = document.getElementById('locationInput');
+    const descriptionInput = document.getElementById('descriptionInput');
+    const detectBtn = document.getElementById('detectBtn');
+    const photoUploadBtn = document.getElementById('photoUploadBtn');
+    const photoThumbs = document.getElementById('photoThumbs');
+    const submitBtn = document.getElementById('submitBtn');
+    const reportForm = document.getElementById('reportForm');
+    const successCard = document.getElementById('successCard');
+    const resetBtn = document.getElementById('resetBtn');
+    const feedList = document.getElementById('feedList');
+    const myReportsList = document.getElementById('myReportsList');
+    const toast = document.getElementById('toast');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastDesc = document.getElementById('toastDesc');
+
+    // =========================================
+    // PARALLAX SCROLL
+    // =========================================
+    function handleScroll() {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      
+      // Nav background
+      if (scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+      
+      // Hero parallax
+      const heroProgress = Math.min(scrollY / windowHeight, 1);
+      heroBg.style.transform = `translateY(${scrollY * 0.3}px) scale(${1 + heroProgress * 0.15})`;
+      heroOverlay.style.opacity = 0.45 + heroProgress * 0.3;
+      heroContent.style.transform = `translateY(${scrollY * 0.5}px)`;
+      heroContent.style.opacity = 1 - heroProgress;
+      
+      // How it works parallax
+      const howSection = document.getElementById('how-it-works');
+      const howRect = howSection.getBoundingClientRect();
+      const howProgress = 1 - (howRect.top + howRect.height) / (windowHeight + howRect.height);
+      howItWorksBg.style.transform = `translateY(${howProgress * -50}px)`;
+      
+      // Impact section parallax
+      const impactSection = document.getElementById('impactSection');
+      const impactRect = impactSection.getBoundingClientRect();
+      const impactProgress = 1 - (impactRect.top + impactRect.height) / (windowHeight + impactRect.height);
+      impactBg.style.transform = `translateY(${impactProgress * 100}px)`;
+      impactOverlay.style.opacity = 0.5 + Math.abs(impactProgress - 0.5) * 0.4;
+      impactContent.style.transform = `translateY(${(impactProgress - 0.5) * -60}px)`;
+      
+      // Feed sidebar parallax
+      const feedSection = document.getElementById('feedSection');
+      const feedRect = feedSection.getBoundingClientRect();
+      const feedProgress = 1 - (feedRect.top + feedRect.height) / (windowHeight + feedRect.height);
+      feedSidebar.style.transform = `translateY(${(feedProgress - 0.5) * -50}px)`;
+    }
+
+    // =========================================
+    // INITIALIZE
+    // =========================================
+    function init() {
+      // Initialize Lucide icons
+      lucide.createIcons();
+      
+      // Render issue buttons
+      renderIssueGrid();
+      
+      // Render feed
+      renderFeed();
+      
+      // Render my reports (empty initially)
+      renderMyReports();
+      
+      // Event listeners
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+      
+      // Nav tabs
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => switchView(tab.dataset.view));
+      });
+      
+      // Severity buttons
+      document.querySelectorAll('.severity-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectSeverity(btn.dataset.severity));
+      });
+      
+      // Location input
+      locationInput.addEventListener('input', (e) => {
+        state.location = e.target.value;
+        updateSubmitButton();
+      });
+      
+      // Description input
+      descriptionInput.addEventListener('input', (e) => {
+        state.description = e.target.value;
+      });
+      
+      // Detect location
+      detectBtn.addEventListener('click', detectLocation);
+      
+      // Photo upload
+      photoUploadBtn.addEventListener('click', addPhoto);
+      
+      // Submit
+      submitBtn.addEventListener('click', handleSubmit);
+      
+      // Reset
+      resetBtn.addEventListener('click', resetForm);
+    }
+
+    // =========================================
+    // RENDER FUNCTIONS
+    // =========================================
+    function renderIssueGrid() {
+      issueGrid.innerHTML = ISSUE_OPTIONS.map(option => `
+        <button class="issue-btn" data-issue="${option.id}">
+          <div class="issue-btn-indicator">
+            <div class="issue-btn-indicator-dot"></div>
+          </div>
+          <div class="issue-btn-icon">
+            <i data-lucide="${option.icon}"></i>
+          </div>
+          <span class="issue-btn-label">${option.label}</span>
+        </button>
+      `).join('');
+      
+      lucide.createIcons();
+      
+      document.querySelectorAll('.issue-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectIssue(btn.dataset.issue));
+      });
+    }
+
+    function renderFeed() {
+      feedList.innerHTML = state.feed.map(item => `
+        <div class="feed-item">
+          <div class="feed-item-icon" style="background: ${item.color}15;">
+            <i data-lucide="${item.icon}" style="color: ${item.color};"></i>
+          </div>
+          <div class="feed-item-content">
+            <div class="feed-item-title">${item.title}</div>
+            <div class="feed-item-meta">
+              <span><i data-lucide="map-pin"></i>${item.loc}</span>
+              <span><i data-lucide="clock"></i>${item.time}</span>
+            </div>
+            <span class="feed-item-status ${item.status}">${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</span>
+          </div>
+        </div>
+      `).join('');
+      
+      lucide.createIcons();
+      
+      // Update stats
+      const resolved = state.feed.filter(f => f.status === 'resolved').length;
+      const pending = state.feed.filter(f => f.status !== 'resolved').length;
+      document.getElementById('statTotal').textContent = state.feed.length;
+      document.getElementById('statResolved').textContent = resolved;
+      document.getElementById('statPending').textContent = pending;
+    }
+
+    function renderMyReports() {
+      if (state.myReports.length === 0) {
+        myReportsList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">
+              <i data-lucide="file-text"></i>
+            </div>
+            <p class="empty-title">No reports yet</p>
+            <p class="empty-desc">You haven't filed any reports yet. Go report an issue!</p>
+          </div>
+        `;
+      } else {
+        myReportsList.innerHTML = state.myReports.map(report => `
+          <div class="my-report-card">
+            <div class="my-report-header">
+              <div class="my-report-info">
+                <div class="my-report-icon">
+                  <i data-lucide="${report.icon}"></i>
+                </div>
+                <div>
+                  <div class="my-report-title">${report.title}</div>
+                  <div class="my-report-loc">${report.loc}</div>
+                </div>
+              </div>
+              <span class="feed-item-status routed">Routed</span>
+            </div>
+            <div class="my-report-footer">
+              <span>-> ${report.authority}</span>
+              <span class="my-report-ref">${report.ref}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      lucide.createIcons();
+    }
+
+    function renderPhotoThumbs() {
+      if (state.photos === 0) {
+        photoThumbs.innerHTML = '';
+        return;
+      }
+      
+      let html = '';
+      for (let i = 0; i < state.photos; i++) {
+        html += `<div class="photo-thumb"><i data-lucide="camera"></i></div>`;
+      }
+      if (state.photos < 4) {
+        html += `<button class="photo-add-btn" onclick="addPhoto()"><i data-lucide="plus"></i></button>`;
+      }
+      photoThumbs.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    // =========================================
+    // ACTIONS
+    // =========================================
+    function switchView(view) {
+      state.activeView = view;
+      
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.view === view);
+      });
+      
+      if (view === 'report') {
+        reportView.classList.remove('hidden');
+        myReportsSection.classList.remove('visible');
+      } else {
+        reportView.classList.add('hidden');
+        myReportsSection.classList.add('visible');
+        renderMyReports();
+      }
+    }
+
+    function selectIssue(issueId) {
+      state.selectedIssue = issueId;
+      state.selectedOption = ISSUE_OPTIONS.find(o => o.id === issueId);
+      
+      document.querySelectorAll('.issue-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.issue === issueId);
+      });
+      
+      if (state.selectedOption) {
+        routingAuthority.textContent = state.selectedOption.authority;
+        routingTime.textContent = `Expected response: ${state.selectedOption.responseTime}`;
+        routingPreview.classList.add('visible');
+      }
+      
+      lucide.createIcons();
+      updateSubmitButton();
+    }
+
+    function selectSeverity(sev) {
+      state.severity = sev;
+      
+      document.querySelectorAll('.severity-btn').forEach(btn => {
+        btn.classList.remove('selected-low', 'selected-medium', 'selected-high');
+        if (btn.dataset.severity === sev) {
+          btn.classList.add(`selected-${sev}`);
+        }
+      });
+    }
+
+    function detectLocation() {
+      const detectText = detectBtn.querySelector('.detect-text');
+      detectBtn.classList.add('loading');
+      detectText.textContent = 'Detecting...';
+      
+      setTimeout(() => {
+        state.location = 'Corner of Commerce St & Ervay St, Dallas, TX 75201';
+        locationInput.value = state.location;
+        detectBtn.classList.remove('loading');
+        detectText.textContent = 'Detect';
+        lucide.createIcons();
+        updateSubmitButton();
+      }, 1200);
+    }
+
+    function addPhoto() {
+      if (state.photos < 4) {
+        state.photos++;
+        renderPhotoThumbs();
+      }
+    }
+
+    function updateSubmitButton() {
+      const canSubmit = state.selectedIssue && state.location.trim();
+      submitBtn.disabled = !canSubmit;
+    }
+
+    function handleSubmit() {
+      if (!state.selectedIssue || !state.location.trim()) return;
+      
+      const submitIcon = submitBtn.querySelector('i');
+      const submitText = submitBtn.querySelector('span');
+      
+      submitBtn.classList.add('loading');
+      submitText.textContent = 'Routing to Authority...';
+      submitBtn.disabled = true;
+      lucide.createIcons();
+      
+      setTimeout(() => {
+        const ref = 'ECO-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+        
+        const newReport = {
+          ref,
+          icon: state.selectedOption.icon,
+          title: state.selectedOption.label,
+          loc: state.location,
+          authority: state.selectedOption.authority,
+          sev: state.severity,
+          status: 'routed',
+          time: 'Just now',
+          color: state.selectedOption.color,
+        };
+        
+        state.myReports.unshift(newReport);
+        state.feed.unshift({
+          ...newReport,
+          title: `${state.selectedOption.label} at ${state.location.split(',')[0]}`,
+        });
+        
+        document.getElementById('successRef').textContent = ref;
+        document.getElementById('successAuthority').textContent = state.selectedOption.authority;
+        
+        reportForm.style.display = 'none';
+        successCard.classList.add('visible');
+        
+        showToast(`Report routed to ${state.selectedOption.authority}`, `Reference: ${ref}`);
+        
+        renderFeed();
+      }, 1500);
+    }
+
+    function resetForm() {
+      state.selectedIssue = null;
+      state.selectedOption = null;
+      state.severity = 'low';
+      state.location = '';
+      state.description = '';
+      state.photos = 0;
+      state.isSubmitted = false;
+      
+      locationInput.value = '';
+      descriptionInput.value = '';
+      
+      document.querySelectorAll('.issue-btn').forEach(btn => btn.classList.remove('selected'));
+      routingPreview.classList.remove('visible');
+      
+      document.querySelectorAll('.severity-btn').forEach(btn => {
+        btn.classList.remove('selected-low', 'selected-medium', 'selected-high');
+        if (btn.dataset.severity === 'low') btn.classList.add('selected-low');
+      });
+      
+      photoThumbs.innerHTML = '';
+      
+      submitBtn.disabled = true;
+      submitBtn.classList.remove('loading');
+      submitBtn.querySelector('span').textContent = 'Submit & Route to Authority';
+      
+      successCard.classList.remove('visible');
+      reportForm.style.display = 'block';
+      
+      lucide.createIcons();
+    }
+
+    function showToast(title, desc) {
+      toastTitle.textContent = title;
+      toastDesc.textContent = desc;
+      toast.classList.add('visible');
+      
+      setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 4000);
+    }
+
+    // Initialize on DOM ready
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
